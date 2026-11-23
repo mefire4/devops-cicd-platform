@@ -1,4 +1,7 @@
 FROM eclipse-temurin:21-jre
 WORKDIR /app
+RUN useradd --system --uid 1001 appuser
 COPY target/demo-cicd-1.0.0.jar app.jar
-CMD ["java", "-cp", "app.jar", "App"]
+USER appuser
+EXPOSE 8080
+CMD ["java", "-jar", "app.jar"]
